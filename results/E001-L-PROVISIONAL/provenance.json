@@ -1,0 +1,279 @@
+{
+  "2025_2026_policy": "excluded from staged prices, membership, quality checks, and backtest",
+  "artifacts": {
+    "daily_returns.csv": "242036a297ec5bc72b10ab00f335dd66ce6ffaa35da1321e0d9776bc9f69d7dd",
+    "summary.json": "831aa1fa5ac5695f824ac769c87a63f402e2a54f52b1b2c031ee5f760244c9ba",
+    "summary.txt": "04995a0e374048c33011303732ab9abc016b1e18cd6fcde29cf590f31b049ca2",
+    "trade_ledger.csv": "fdc6903ba042190e6661c24c9032f76980a04b37a6fd18bf3b2defb76d4eba4e",
+    "yearly_returns.csv": "8b1d340bf4a5e7d1f05eeb6987ae59250091ff534449b30bf1385b95668c94a5"
+  },
+  "benchmark": "SPY",
+  "classification": "provisional; not institutional validation; not evidence for E001-LS",
+  "experiment_id": "E001-L-PROVISIONAL",
+  "parameters": {
+    "commission_bps": 0,
+    "equal_weight_max_per_name": "0.05",
+    "execution": "next session open",
+    "long_count_max": 20,
+    "lookback_12": 252,
+    "lookback_6": 126,
+    "rebalance": "daily",
+    "score_weights": {
+      "12_1": "0.60",
+      "6_1": "0.40"
+    },
+    "skip_sessions": 21,
+    "slippage_bps": 5
+  },
+  "performance": {
+    "benchmark": {
+      "best_month": 0.1269835452779713,
+      "best_year": 0.33477732249376935,
+      "best_year_label": 1997,
+      "cagr": 0.09962884854423537,
+      "calmar": 0.1804823814439343,
+      "end": "2024-12-31",
+      "max_dd_peak": "2007-10-09",
+      "max_dd_recovery": "2012-08-16",
+      "max_dd_trough": "2009-03-09",
+      "max_drawdown": -0.5520142617088883,
+      "pct_positive_months": 0.6426512968299711,
+      "sharpe": 0.5895200076813856,
+      "sortino": 0.7575250627997963,
+      "start": "1996-01-02",
+      "total_return": 14.703500272214677,
+      "volatility": 0.19289789858749515,
+      "worst_month": -0.16518660766133964,
+      "worst_year": -0.368071676637883,
+      "worst_year_label": 2008,
+      "years": 28.996577686516083
+    },
+    "relative": {
+      "alpha": -0.03453360205747316,
+      "beta": 0.9584431801305963,
+      "correlation": 0.7627466236074044,
+      "excess_cagr": -0.05370265623278603,
+      "info_ratio": -0.3421479147475388,
+      "tracking_error": 0.1569574266510193
+    },
+    "strategy": {
+      "best_month": 0.1761510113016156,
+      "best_year": 0.49425584322524085,
+      "best_year_label": 2013,
+      "cagr": 0.04592619231144934,
+      "calmar": 0.06439880919545125,
+      "end": "2024-12-31",
+      "max_dd_peak": "2006-05-09",
+      "max_dd_recovery": "2016-12-07",
+      "max_dd_trough": "2009-03-09",
+      "max_drawdown": -0.7131528188986032,
+      "pct_positive_months": 0.5561959654178674,
+      "sharpe": 0.30718279394362236,
+      "sortino": 0.4031977559688971,
+      "start": "1996-01-02",
+      "total_return": 2.6767439580443186,
+      "volatility": 0.24238937235580746,
+      "worst_month": -0.20034630423770572,
+      "worst_year": -0.5871150870915167,
+      "worst_year_label": 2008,
+      "years": 28.996577686516083
+    },
+    "trading": {
+      "avg_days_held": 1418.590728543416,
+      "avg_invested": 0.8360880136986302,
+      "avg_loss": -0.05718207959140001,
+      "avg_positions": 16.728493150684933,
+      "avg_win": 0.12584410694797046,
+      "best_trade": "NVDA +247.0%",
+      "commission_cost_pct_per_year": 0.0,
+      "costs_pct_per_year": 0.0,
+      "n_trades": 80061,
+      "round_trips": 39778,
+      "slippage_cost_pct_per_year": 0.02023767026427196,
+      "total_commission": 0.0,
+      "total_costs": 0.0,
+      "total_execution_cost": 11379.105323830336,
+      "total_slippage_cost": 11379.105323830336,
+      "turnover_per_year": 20.253738382067663,
+      "win_rate": 0.6442003117301021,
+      "worst_trade": "EMC-201609 -63.7%"
+    }
+  },
+  "primary_provider": "Johnbrick123/sp500-data",
+  "provenance": {
+    "exit_gaps": {
+      "removals_without_in_window_next_trade": 377,
+      "rows": 3,
+      "sha256": "84b95ed809338d8b5058e0ff0a83ee77c6b99698f596461717e6d318f3adb579"
+    },
+    "membership_intervals": {
+      "earliest_membership": "1995-01-01T00:00:00",
+      "intervals": 1253,
+      "latest_known_removal": "2024-12-23T00:00:00"
+    },
+    "no_trade_days": {
+      "rows": 33,
+      "sha256": "43d7437360553716300cca27c2afefd644724e9bca49e25dae7c9106f89e63d3"
+    },
+    "ohlc_adjustment_check": {
+      "high_factor_mismatch": 0,
+      "invalid_factor": 0,
+      "low_factor_mismatch": 0,
+      "open_factor_mismatch": 0,
+      "rows": 5627224
+    },
+    "price_coverage": {
+      "first_date": "1996-01-02T00:00:00",
+      "invalid_adjusted_close": 0,
+      "last_date": "2024-12-31T00:00:00",
+      "rows": 5627224,
+      "tickers": 1205,
+      "unavailable_open": 786894
+    },
+    "release_assets": {
+      "members.parquet": "4ce5a2cd8ff85a2ae334f8c33abe3447ab1e4fcf70202fc261278a68dce58e63",
+      "membership_intervals.parquet": "1e22ffca5e15d52872912413c55e64ead85bbb835e2148f5bbaaf84f33ea7cd0",
+      "prices.parquet": "7b58eeafc855a502469fc5090eb703f76516172deebe13d51609fd6eb2c5f3f5",
+      "recycled_tickers.csv": "58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375",
+      "verification_report.txt": "d20e2e24e20c344266891be303fdf3c992c19b5884fc8d6a0a1dc535c36dade7"
+    },
+    "release_verification_report_sha256": "d20e2e24e20c344266891be303fdf3c992c19b5884fc8d6a0a1dc535c36dade7",
+    "source_coverage": [
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 187,
+        "source": "archive-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 1321,
+        "source": "archive-tsaustin"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 29,
+        "missing_open": 29,
+        "ohlc_sanity_failures": 0,
+        "rows": 29,
+        "source": "carried-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 744036,
+        "missing_open": 744036,
+        "ohlc_sanity_failures": 0,
+        "rows": 744036,
+        "source": "crsp"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 417,
+        "missing_open": 417,
+        "ohlc_sanity_failures": 7,
+        "rows": 13350,
+        "source": "crsp-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 42412,
+        "missing_open": 42412,
+        "ohlc_sanity_failures": 0,
+        "rows": 42412,
+        "source": "crsp-splice"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 13343,
+        "source": "kaggle"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 5206,
+        "source": "kaggle-splice"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 9,
+        "source": "nasdaq-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 796105,
+        "source": "tiingo"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 4,
+        "source": "tiingo-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 254197,
+        "source": "wiki"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 0,
+        "rows": 5,
+        "source": "wiki-patch"
+      },
+      {
+        "invalid_close": 0,
+        "missing_high_low": 0,
+        "missing_open": 0,
+        "ohlc_sanity_failures": 2,
+        "rows": 3757020,
+        "source": "yahoo"
+      }
+    ],
+    "spy_sessions": {
+      "count": 7300,
+      "end": "2024-12-31",
+      "start": "1996-01-02"
+    },
+    "staged_intervals_sha256": "8ead6adfcbc5c7754adbb0b7176bf68c28f06b5a9b7714a2fb408c782a24d181",
+    "staged_prices_sha256": "d482496806a978fade06270ee4394d3433700a11ea1b810bbaac4041bf51060b"
+  },
+  "release": "snapshot-2026-11",
+  "release_commit": "6738888cc01c5f78aba3a5fe24e85d8446ea0b19",
+  "release_published_at": "2026-11-03T02:57:47Z",
+  "unresolved_exceptions": [
+    "The snapshot release omits the original no_trade_days.csv and exit_gaps.csv; both were derived offline from the pinned prices and membership_intervals using the tagged compute_adjusted.py rules.",
+    "No independent stable issuer/security identifier is present in the release; ticker labels (including delisting suffixes) are used as IDs.",
+    "The pinned verification report describes 99.990% of 6,943,082 member-days through 2024 within 0.5 percentage points of CRSP; it lists 669 exceptions and 100 label-years with dividend drift above 0.1 percentage points. The detailed exception CSVs are absent from this release.",
+    "The included verification report is a dated snapshot check; network-dependent checks marked UNVERIFIED are not promoted to PASS here.",
+    "No-trade/exit-gap derivations are limited to information through 2024-12-31; 377 removals have no later in-window trade and remain unresolved.",
+    "Execution uses source OHLC scaled by the same-row adj_close/close factor. 786,894 rows have a missing open or close, and 9 rows fail OHLC range sanity (7 CRSP patches, 2 Yahoo); affected orders are not filled at an invented price. Five bps adverse slippage is modeled; no VWAP is claimed."
+  ],
+  "window": {
+    "end": "2024-12-31",
+    "signal_warmup_start": "1995-01-01",
+    "start": "1996-01-01"
+  }
+}

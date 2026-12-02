@@ -1,0 +1,57 @@
+{
+  "actual_logged_buy_sell_fills_with_missing_open_or_close": 0,
+  "adjusted_close_validity": "Prior pinned audit reports zero missing/non-positive adj_close in the window. Signals/marks use adj_close; no separate dividend cash flow is allowed.",
+  "derived_exit_gaps": 3,
+  "independent_return_discrepancies": {
+    "detailed_exception_assets_present_in_snapshot": [],
+    "impact_to_E001_trades_or_NAV": "Cannot map discrepancies to securities/dates because full_check_flagged.csv and full_check_drift.csv are not in the immutable release. The verification report gives aggregate counts only.",
+    "reported_label_years_with_dividend_drift_over_0_1pp": 100,
+    "reported_member_days_over_0_5pp": 669,
+    "verification_report_mentions_unverified": "UNVERIFIED status is not treated as PASS."
+  },
+  "interpretation": {
+    "held_days_with_missing_adjusted_close": 0,
+    "historical_data_repaired": false,
+    "missing_open_close": "Execution input problem; not a missing total-return input when adj_close remains valid.",
+    "ohlc_corrections": "None made."
+  },
+  "missing_execution_inputs": {
+    "adj_close_available_rows": 786894,
+    "constituent_rows": 557046,
+    "eligible_member_rows": 557017,
+    "eligible_rows_with_missing_close": 0,
+    "eligible_rows_with_missing_open": 557017,
+    "held_at_close_rows": 14,
+    "missing_field_counts_not_mutually_exclusive": {
+      "missing_close": 0,
+      "missing_high": 786894,
+      "missing_low": 786894,
+      "missing_open": 786894
+    },
+    "no_trade_rows": 29,
+    "rows_with_any_missing_ohlc": 786894
+  },
+  "no_trade_days_derived_in_window": 33,
+  "ohlc_failures_held_or_member": 8,
+  "ohlc_sanity_failures": 9,
+  "potential_orders_skipped_or_delayed": "Cannot count exactly: qbt logs successful fills but not all generated/attempted target orders. Strict override rejects missing open/close; zero buy TTL drops failed buys, while zero-weight sells remain pending.",
+  "unresolved_removal_label_evidence": {
+    "event_cause_asserted": false,
+    "last_price_source_counts": {
+      "carried-patch": 20,
+      "crsp": 241,
+      "kaggle": 1,
+      "tiingo": 90,
+      "wiki": 24,
+      "yahoo": 1
+    },
+    "with_YYYYMM_suffix": 344,
+    "without_suffix": 33
+  },
+  "unresolved_removal_types": "The pinned membership intervals and prices do not establish delisting vs acquisition/merger, suspension, ticker change, or missing vendor coverage. Ticker suffixes are labels, not documented event causes.",
+  "unresolved_removals_without_later_in_window_price": 377,
+  "window": {
+    "end": "2024-12-31",
+    "start": "1996-01-01"
+  }
+}

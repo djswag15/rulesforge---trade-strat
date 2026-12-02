@@ -1,0 +1,106 @@
+name: Nightly market data update
+
+on:
+  schedule:
+    - cron: '0 23 * * 1-5'   # 6pm Chicago, weekdays, after the close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: raw-store          # never run alongside another job that rewrites raw.tar.zst
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q yfinance pandas pyarrow duckdb beautifulsoup4 lxml
+
+      # Restore last night's data so the fetch is incremental, not a cold pull
+      - name: Download previous dataset
+        run: |
+          gh release download data --pattern 'raw.tar.zst' --dir . || true
+          [ -f raw.tar.zst ] && tar --zstd -xf raw.tar.zst || true
+          gh release download data --pattern 'tiingo_progress.json' --dir data || true
+          gh release download data --pattern 'relabels.csv' --dir data || true
+          gh release download data --pattern 'cross_source_ledger.csv' --dir data || true
+          # last night's published prices, for the nightly guard's history comparison
+          mkdir -p data/prev && gh release download data --pattern 'prices.parquet' --dir data/prev || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+      - run: python build_universe.py
+      - run: python bridge_membership.py
+      - run: python fetch_prices.py
+        env: { TIINGO_API_KEY: "${{ secrets.TIINGO_API_KEY }}" }
+      - name: Recover delisted names from Tiingo (optional - needs secret)
+        if: ${{ env.TIINGO_API_KEY != '' }}
+        run: python fetch_delisted_tiingo.py
+        env: { TIINGO_API_KEY: "${{ secrets.TIINGO_API_KEY }}" }
+      - run: python compute_adjusted.py
+      - run: python verify.py
+        env: { TIINGO_API_KEY: "${{ secrets.TIINGO_API_KEY }}" }
+      # The nightly guard (2026-10-16): the last 5 days of every member against Nasdaq, unexplained
+      # big moves, history and dividends against last night's published data, index changes. A FAIL
+      # stops the publish; warnings go to nightly_alert.txt, which the evening caretaker reads.
+      - name: Nightly guard
+        run: python tools/nightly_guard.py
+        env: { GUARD_STRICT: "${{ github.event_name == 'schedule' && '1' || '' }}" }
+
+      # If verification refuses to publish, still publish the REASON, so it can
+      # be read without a GitHub login: releases/download/data/verification_report_FAILED.txt
+      - name: Publish failure report
+        if: failure()
+        run: |
+          [ -f data/verification_report.txt ] || exit 0
+          cp data/verification_report.txt data/verification_report_FAILED.txt
+          gh release upload data data/verification_report_FAILED.txt --clobber || true
+          [ -f data/nightly_alert.txt ] && gh release upload data data/nightly_alert.txt data/nightly_guard.txt --clobber || true
+          [ -f data/cross_source_ledger.csv ] && gh release upload data data/cross_source_ledger.csv --clobber || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+      - name: Push to MotherDuck (optional - needs secret)
+        if: ${{ env.motherduck_token != '' }}
+        run: python load_motherduck.py
+        env: { motherduck_token: "${{ secrets.MOTHERDUCK_TOKEN }}" }
+
+      # Publish the data as a Release asset: free, no size games with git,
+      # and DuckDB can query the URL directly:
+      #   SELECT * FROM 'https://github.com/<you>/<repo>/releases/download/data/prices.parquet'
+      - name: Publish dataset
+        run: |
+          tar --zstd -cf raw.tar.zst data/raw
+          gh release create data --title "Market dataset" --notes "auto" 2>/dev/null || true
+          gh release upload data data/prices.parquet data/universe/members.parquet \
+             data/universe/membership_intervals.parquet data/verification_report.txt data/recycled_tickers.csv data/adjustment_anomalies.csv \
+             data/no_data_tickers.txt data/delisted_suffix_tickers.txt data/universe/renames.csv data/universe/wiki_changes.csv raw.tar.zst --clobber
+          [ -f data/tiingo_progress.json ] && gh release upload data data/tiingo_progress.json --clobber || true
+          [ -f data/cross_source_ledger.csv ] && gh release upload data data/cross_source_ledger.csv --clobber || true
+          [ -f data/trimmed_filler.csv ] && gh release upload data data/trimmed_filler.csv --clobber || true
+          [ -f data/dropped_placeholders.csv ] && gh release upload data data/dropped_placeholders.csv --clobber || true
+          [ -f data/no_trade_days.csv ] && gh release upload data data/no_trade_days.csv --clobber || true
+          [ -f data/exit_gaps.csv ] && gh release upload data data/exit_gaps.csv --clobber || true
+          [ -f data/nightly_alert.txt ] && gh release upload data data/nightly_alert.txt data/nightly_guard.txt --clobber || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+      # Monthly immutable snapshot. The 'data' release is overwritten every
+      # night, so a result produced today cannot be reproduced later. On the
+      # first run of each month we also publish the dataset under a dated,
+      # never-overwritten tag: releases/download/snapshot-YYYY-MM/prices.parquet
+      # Pin a backtest to one of these when a number has to be reproducible.
+      - name: Monthly immutable snapshot
+        run: |
+          TAG="snapshot-$(date -u +%Y-%m)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG already exists - nothing to do"; exit 0
+          fi
+          gh release create "$TAG" --title "Dataset snapshot $(date -u +%Y-%m)" \
+            --notes "Immutable copy of the dataset as published on $(date -u +%Y-%m-%d). Never overwritten." || true
+          gh release upload "$TAG" data/prices.parquet data/universe/membership_intervals.parquet \
+            data/universe/members.parquet data/verification_report.txt data/recycled_tickers.csv || true
+        env: { GH_TOKEN: "${{ github.token }}" }

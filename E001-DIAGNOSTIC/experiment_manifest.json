@@ -1,0 +1,306 @@
+{
+  "classification": "forensic diagnostic of E001-L-PROVISIONAL; not institutional validation and not evidence for E001-LS",
+  "diagnostic_id": "E001-DIAGNOSTIC",
+  "final_report": {
+    "EXECUTIVE_SUMMARY.md": "eb91513927f6e8028e4d620d1d01699251af9f1fe1a674dc541bb27c66817bf6",
+    "UNRESOLVED_ISSUES.md": "3f228915544d9acd72969cf2634987a39e09cb7d775946add07c811745dd99ad",
+    "tests/test_forensic_evidence.py": "b9dbf6532f616f2fd694c3a81dfe144bc8e5cc58c39fbf3d9bbdab03786f60c1"
+  },
+  "original_artifact_sha256": {
+    "daily_returns.csv": "242036a297ec5bc72b10ab00f335dd66ce6ffaa35da1321e0d9776bc9f69d7dd",
+    "equity.csv": "adadbb02b7612b440b5f87ef98c896bc9f0b2bdc592a532278443f8681500cef",
+    "holdings.csv": "6263b869df3928105273aa2baa23e1646cc803c02fa3518c9d6c86b9b31a5735",
+    "provenance.json": "8f77d61cd7282b66e906deede4ad397ed0fa210da415150fce76a3cbd2ffeacc",
+    "round_trips.csv": "f56fd20d6ffb52025e772c62f0d0d31a9e44439c6d65f7b2356269d18f82d21d",
+    "summary.json": "831aa1fa5ac5695f824ac769c87a63f402e2a54f52b1b2c031ee5f760244c9ba",
+    "summary.txt": "04995a0e374048c33011303732ab9abc016b1e18cd6fcde29cf590f31b049ca2",
+    "trade_ledger.csv": "fdc6903ba042190e6661c24c9032f76980a04b37a6fd18bf3b2defb76d4eba4e",
+    "trades.csv": "fcaa420308cf2465eee6e49391d87f8f07476b125bb5707f675fb8183f3856ae",
+    "yearly.csv": "b735b404bb3b7015f587f60fb2a07b321eb1e65e74a7e657a5babe966451b9b5",
+    "yearly_returns.csv": "8b1d340bf4a5e7d1f05eeb6987ae59250091ff534449b30bf1385b95668c94a5"
+  },
+  "original_experiment": {
+    "configuration_hash_scope": "Canonical JSON of experiment ID, period, recorded parameters, benchmark, and classification from the original provenance; not a strategy source-file hash.",
+    "declared_configuration_sha256": "b10958093e7074ef7f3d9bc73807ecbc47b1ebc4fcdb1fdae48ac09f5ea66cb1",
+    "executed_momentum_formula": "0.60*z(adj_close[t-21]/adj_close[t-252]-1)+0.40*z(adj_close[t-21]/adj_close[t-126]-1)",
+    "experiment_id": "E001-L-PROVISIONAL",
+    "period": {
+      "end": "2024-12-31",
+      "signal_warmup_start": "1995-01-01",
+      "start": "1996-01-02"
+    },
+    "provider": "Johnbrick123/sp500-data",
+    "release": "snapshot-2026-11",
+    "release_published_at": "2026-11-03T02:57:47Z",
+    "source_commit": "6738888cc01c5f78aba3a5fe24e85d8446ea0b19",
+    "unused_helper_formula_note": "src/alpha_engine/signals.calculate_momentum uses t-(lookback+skip) as denominator; that helper was not used by the pinned qbt historical run."
+  },
+  "phase_2_exposure": {
+    "artifacts": {
+      "PORTFOLIO_EXPOSURE.md": "a2131117dc06d1d58d592042119820d9bcca3f7a461af9f704e57283fc56cb38",
+      "daily_exposure.csv": "15a496786170ca187cf733060ad0a914d4da791a9a61c5c4ed8175b9e1b442b3",
+      "daily_positions_from_holdings.csv": "56528ff786c2b582dca8ba9aa2747dba39fcaf26a78928a43eda410e2956b19c",
+      "phase2_exposure.py": "09d99bf876c5e00c4913e48103455c62a6afc11550feba28869913a1a96cd570",
+      "phase2_exposure_summary.json": "7d913c851339468fa95777dd31e276f300cf7fe776a99c5d8e48b4c2c4bea5dc"
+    },
+    "findings": {
+      "average_gross_exposure": 0.8365738356164385,
+      "average_holdings": 16.728493150684933,
+      "average_net_exposure": 0.8365738356164385,
+      "days_gross_above_one_percent": 13.808219178082194,
+      "days_position_above_005_percent": 57.64383561643835,
+      "days_with_held_position_missing_adjusted_close": 0,
+      "days_with_incomplete_price_coverage_percent": 0.0,
+      "maximum_gross_exposure": 1.0040000000000002,
+      "maximum_holdings": 20,
+      "maximum_logged_position_weight": 0.059,
+      "sector_concentration": null
+    },
+    "method": "Use original daily holdings snapshots; do not reconstruct shares from fills because the engine's sell quantity records do not reconcile to dropped positions.",
+    "precision": "Per-name weights rounded to four decimals in source holdings snapshots.",
+    "status": "complete"
+  },
+  "phase_3_drawdowns": {
+    "artifacts": {
+      "DRAWDOWN_ATTRIBUTION.md": "21b57248a7c4c2202eaabfc1337478bff48fde29c798ec90d72d3e235c6a31d5",
+      "drawdown_episodes.csv": "ddccaf9e4ab15bf3394e5e54b1aa56e4b24b2a125de7fe105ffef8257f6ffb34",
+      "drawdown_security_attribution_estimated.csv": "f8a6aa72e2b9382e27c6458d2c912a0a2d1dddbce5ce2d12e30e27a929ed1468",
+      "drawdown_series.csv": "0d9505b5f736fd486e2d58399f17d09fe2bd5a7ffaa73a0edad7f07db337bcc9",
+      "drawdown_series.png": "190bc4e68b60808a54a99d23da378f4526894bee757a156843c5c7a495e68cc9",
+      "phase3_drawdowns.py": "0cb1b2321b31e872703a07df155e765c6e8d3ed3f23a4987b962fa9a8f8b3aa6",
+      "rolling_12m_returns.png": "2954c5c3abaf8e94cc75e9a2ef8fb9adc5682b92830ec43ff12d40468737db39",
+      "rolling_volatility_sharpe.png": "ded1f1a0c835bb0921026fae6809a06f739208db8e90bb30ebc6f44fc3ee2559",
+      "strategy_vs_spy_equity.png": "3774890ac593005285383360f95a85c2afaa2b81c8d6539b9dcbeb5d27e02ccd",
+      "ticker_daily_contributions_estimated.csv": "04f9ce7fd86e2131c245d8b780ff28a9b22a9072c051e73dae9d9f498d186608",
+      "underwater_equity.png": "708ea738ab6f7c9c238e9811393f8c0b5c5ad1b40ae9440694e85736e1767076"
+    },
+    "five_largest_drawdowns": [
+      {
+        "drawdown": -0.7131528188986032,
+        "episode_id": "DD01",
+        "peak": "2006-05-09",
+        "recovery": "2016-12-07",
+        "spy_peak_to_trough": -0.456764,
+        "trough": "2009-03-09"
+      },
+      {
+        "drawdown": -0.507347,
+        "episode_id": "DD02",
+        "peak": "2000-03-27",
+        "recovery": "2006-01-30",
+        "spy_peak_to_trough": -0.459271,
+        "trough": "2002-07-23"
+      },
+      {
+        "drawdown": -0.461282,
+        "episode_id": "DD03",
+        "peak": "2018-06-20",
+        "recovery": "2021-02-05",
+        "spy_peak_to_trough": -0.163065,
+        "trough": "2020-03-23"
+      },
+      {
+        "drawdown": -0.317645,
+        "episode_id": "DD04",
+        "peak": "2021-03-01",
+        "recovery": "2024-02-07",
+        "spy_peak_to_trough": -0.009636,
+        "trough": "2022-07-14"
+      },
+      {
+        "drawdown": -0.203639,
+        "episode_id": "DD05",
+        "peak": "2024-06-18",
+        "recovery": "2024-11-07",
+        "spy_peak_to_trough": -0.051331,
+        "trough": "2024-08-07"
+      }
+    ],
+    "limitations": [
+      "Security contributions are estimates, not trade-lot realized P&L, due rounded holdings snapshots and non-reconciling sell share deltas.",
+      "Sector attribution is unavailable because the pinned release has no point-in-time sector data.",
+      "Recovery is only recorded when observed within the 1996-2024 sample."
+    ],
+    "method": "Identify contiguous underwater cycles from original daily NAV; SPY returns use identical peak/trough dates; ticker contributors estimated from lagged four-decimal holdings weights and adjusted-close returns.",
+    "status": "complete"
+  },
+  "phase_4_accounting": {
+    "artifacts": {
+      "NAV_RECONCILIATION.md": "9f92abc8f2bba0f13163bda79a9750eafd4d833604a8479ca74ec012b46bbf7e",
+      "TRADE_PNL_ATTRIBUTION.md": "4050b5c22ef83d436c6cc51d9aa430f06a9e27ca9ed78b946f6607c73a5d3cb3",
+      "daily_nav_reconciliation.csv": "5dfb223d90d0568df3c318a218be3ec695b1f1f59415d4fe8de7fac5d87fa642",
+      "open_positions_at_end.csv": "09e12220db300291b3bbf995480ce512daf283e2093d4cdc01ea4d9ec9f6c524",
+      "phase4_accounting.py": "5004e61aed9f0e1475421ea55a248c51b621606547e68825e5fe3305022e5f16",
+      "phase4_accounting_summary.json": "2724c93704db5640f632fb0f4567a63f933578ee95f3d0f5c6bf2f6f4bdf9506",
+      "reported_pnl_by_exit_year.csv": "c1aadc83b4c5ff8bbd2fa01c86edac8bc1b3760b4476bc67642f623303e9389b",
+      "reported_pnl_by_security.csv": "cdc454b954ad415b6a8a229c215e16e18f4c275ffd1c0342a39fe40e8921a16c",
+      "reported_top20_losers.csv": "9b9bb61f8030e940d1c9951f1c73b224e93adc9033c209fa5454cbf7eb7f4127",
+      "reported_top20_winners.csv": "0e96fad8ec84bf2d910ba91d97d5749a4c39225b6bb184d5ffaa1afc44ebe60c",
+      "sell_quantity_audit.csv": "392386b907ea8081cf1e72fea06c08722b3c9cf4bf268245e5a93582ebf1fb86"
+    },
+    "cash_reconciliation": {
+      "maximum_absolute_difference": 1.4233592082746327e-10,
+      "mismatched_days_over_one_cent": 0
+    },
+    "daily_return_compounding_difference": -4.440892098500626e-16,
+    "independent_maximum_drawdown": -0.7131528188986032,
+    "open_positions_at_end": 20,
+    "reported_closed_round_trip_pnl_independently_validated": false,
+    "share_nav_reconciliation": {
+      "first_mismatch": "1996-01-05",
+      "maximum_absolute_difference": 209066.5902929774,
+      "maximum_percentage_difference_of_nav": 5.57846444794828,
+      "mismatched_days_over_one_cent": 7297,
+      "status": "FAIL"
+    },
+    "status": "complete_with_failed_share_nav_reconciliation",
+    "unrealized_pnl_reconstructed": false,
+    "zero_target_sell_quantity_audit": {
+      "fraction_over_five_pct": 0.039172004084284784,
+      "fraction_over_one_pct": 0.5608465608465608,
+      "max_absolute_error_pct": 0.2110693663747355,
+      "median_absolute_error_pct": 0.011519731624633232,
+      "p95_absolute_error_pct": 0.045675130365987054,
+      "sell_count": 10773
+    }
+  },
+  "phase_5_data_quality": {
+    "artifacts": {
+      "DATA_QUALITY_IMPACT.md": "3164a9a03e782d58f98a3d6026f3ae22cc36a823c9a575c318086e531c3cdc79",
+      "missing_execution_input_examples.csv": "7c6bf72066956b1d10d2d8a6dca5dc9753d8ba06d96d8b60a5195b65a5f27d80",
+      "missing_execution_input_exceptions.parquet": "cd1aac50c7022e1d151d36ca2e4ffa929ab7e7017d5d0a8fe5e3450a79bd6a29",
+      "missing_execution_inputs_by_source_year.csv": "13dddf420db96db7b53d4c502e4ad9db6a399df93b895ed496233d464e2d2710",
+      "ohlc_sanity_failures.csv": "bb087417077a890338e2547065ee2c70431a4dea8f3db34db80c98f57a196024",
+      "phase5_data_quality.py": "f7a35aaf81dfc73a60b037ff1257c370e30cd1a81fc0d5d2a53669b49f4a14ed",
+      "phase5_data_quality_summary.json": "0d7ac55a23dbb7f6622b98ebdaaef21bf27351b908570ac18ff62e6b4fdba730",
+      "unresolved_removals.csv": "995996db7f5c1803c15e094d08f9418988583dd75eaa175f78a196ed10632f3e"
+    },
+    "data_changes_made": false,
+    "derived_exit_gap_rows": 3,
+    "derived_no_trade_rows": 33,
+    "eligible_constituent_rows_with_missing_open": 557017,
+    "held_rows_with_missing_open": 14,
+    "logged_buy_sell_fills_with_missing_open_or_close": 0,
+    "missing_ohlc_fields": {
+      "close": 0,
+      "high": 786894,
+      "low": 786894,
+      "open": 786894
+    },
+    "missing_ohlc_rows": 786894,
+    "ohlc_range_violations": 9,
+    "ohlc_violations_on_member_or_held_rows": 8,
+    "status": "complete_with_unresolved_source_exceptions",
+    "unresolved_removal_label_suffix_evidence": {
+      "YYYYMM_suffix": 344,
+      "cause_verified": false,
+      "no_suffix": 33
+    },
+    "unresolved_removals": 377,
+    "verification_report_exceptions": {
+      "detailed_files_in_pinned_release": [],
+      "label_years_with_dividend_drift_over_0_1pp": 100,
+      "member_days_over_0_5pp": 669
+    }
+  },
+  "phase_6_signal_analysis": {
+    "artifacts": {
+      "MOMENTUM_SIGNAL_ANALYSIS.md": "c0f7679106373b8d7e92b697d1d0f3f620d98aa6f1e5e9a1e78b5b50052d40c0",
+      "phase6_signal_analysis.py": "6eadf15b19a2b458cbca2e1d6c46c2542aa0f51a858da5e607dc4308b6a1cedc",
+      "phase6_signal_summary.json": "08f9c05ca7241c81449c2bd4d4c03cfc1dcf01323da68d35de8e6ed41effd516",
+      "signal_daily_ic_and_forward_returns.csv": "74789e47d851a69baf16e75108b7a67062d74e31c0a54ea3089d704385305c6c",
+      "signal_ic_by_year.csv": "c1201830f90fb0ec18f02a6368403c8ed420da2fdc90b9025c80c1e33881e125",
+      "signal_ic_summary.csv": "2a28f86433d6ea89825854fcea3101d2edda8a1c9ce64a81886174211fe839f2",
+      "signal_long_portfolio_forward_returns.csv": "2548496490a119b90650a474f116248dce63bfe732857e9c5746d190d78c3664",
+      "signal_panel.parquet": "3ba453538411218e76e3635c88046758444ea05b7bb8a4bc6bcbd780884c64eb",
+      "tests/test_phase6_signal.py": "d5085e255c6da9fc9a962b3996254bb9e1c92b9068e3767ba91769da98177deb"
+    },
+    "endpoint_prices_forward_filled": false,
+    "formula_used": "0.60*z(adj_close[t-21]/adj_close[t-252]-1)+0.40*z(adj_close[t-21]/adj_close[t-126]-1)",
+    "forward_session_calendar": "SPY market sessions",
+    "interpretation": "Weakly positive descriptive rank IC and top-20 forward excess; overlapping horizons and serial dependence mean this is not evidence of statistically robust alpha.",
+    "mean_rank_ic": {
+      "1": 0.014049,
+      "10": 0.012271,
+      "20": 0.008756,
+      "5": 0.015358,
+      "60": 0.009325
+    },
+    "mean_top20_excess_vs_spy": {
+      "1": 0.000305,
+      "10": 0.002283,
+      "20": 0.003337,
+      "5": 0.001285,
+      "60": 0.007743
+    },
+    "no_trade_signal_dates_excluded": true,
+    "point_in_time_membership": true,
+    "positive_ic_frequency": {
+      "1": 0.543499,
+      "10": 0.549246,
+      "20": 0.54739,
+      "5": 0.554626,
+      "60": 0.553453
+    },
+    "sector_and_regime_breakdown": "Not available; no verified PIT sector file or predeclared regime definition.",
+    "signal_date_range": {
+      "first": "1996-01-02",
+      "last": "2024-12-30"
+    },
+    "status": "complete_descriptive_no_significance_claim",
+    "tests": "6 phase-six unit tests pass, including same-date Spearman recomputation, SPY alignment, exact horizon set, and unavailable endpoint handling."
+  },
+  "phase_7_robustness": {
+    "aligned_sessions": 7300,
+    "artifacts": {
+      "PERFORMANCE_ROBUSTNESS.md": "8f796b2e3f6a90f9452faef89f0ec290bcbb4e649b43ff6dce460e9a3263d39b",
+      "annual_returns_aligned.csv": "2a2b655b616cd514cf098b56d22bfb743dfbf61ed8536b3c403940ac763dbb64",
+      "cost_sensitivity_nav_static_overlay.csv": "c343ba252a8a25d52c6779b3d588aa20866c957fef6403323af696dbdfa9b663",
+      "cost_sensitivity_static_overlay.csv": "af9069d22bba70193095bffe774253adb3cdbf70567426bc2c82fd92f724c83b",
+      "monthly_returns_aligned.csv": "ae19b184009929832892fdb8d1cdc33bc98553ce6d7e0937260b097a19217457",
+      "performance_benchmark_aligned_daily.csv": "4b31d12f83b97b0693107d94b0dd8a39440b94e70f4bb1440d6da5f9b2acc777",
+      "phase7_robustness.py": "a9d1b59d49c19eb67126b6f8e4cf1cf44db1a076321bc2d3d10c971e00492211",
+      "phase7_robustness_summary.json": "fb32539a0f33ffb3eef2b4915d44adcc95ead51fa11f20e6e01c79a3111916a6",
+      "tests/test_phase7_robustness.py": "884e5219112d4bc7589b8b114881767ca57324b8f042324f253e8cc1f2580a30"
+    },
+    "base_metrics": {
+      "annualized_arithmetic_alpha": -0.03453360205747319,
+      "annualized_volatility": 0.24238937235580746,
+      "arithmetic_information_ratio": -0.2501272279508945,
+      "beta": 0.9584431801305965,
+      "cagr": 0.04592619231144934,
+      "maximum_drawdown": -0.7131528188986032,
+      "sharpe": 0.30718279394362236,
+      "sortino": 0.4031977559688971,
+      "spy_cagr": 0.09962884854423537,
+      "tracking_error": 0.1569574266510193
+    },
+    "cost_method": "Static incremental cost overlay on existing successful fills. No missing-price fills are fabricated. Scenarios that make NAV non-positive have standard CAGR/drawdown metrics suppressed.",
+    "cost_scenarios_bps": [
+      0,
+      2,
+      5,
+      10,
+      20,
+      40
+    ],
+    "full_path_dependent_cost_resimulation": false,
+    "status": "complete_with_static_cost_overlay_limitations",
+    "tests": "9 isolated diagnostic tests pass across phases 6-7.",
+    "trade_win_rate_profit_factor": "Reported only as unverified due phase-four ledger failure."
+  },
+  "pinned_release_assets": {
+    "members.parquet": "4ce5a2cd8ff85a2ae334f8c33abe3447ab1e4fcf70202fc261278a68dce58e63",
+    "membership_intervals.parquet": "1e22ffca5e15d52872912413c55e64ead85bbb835e2148f5bbaaf84f33ea7cd0",
+    "prices.parquet": "7b58eeafc855a502469fc5090eb703f76516172deebe13d51609fd6eb2c5f3f5",
+    "recycled_tickers.csv": "58cf35bc54c5c7d93c5ea60039965bc4293cf8fdfb29bedef0b8aac369c16375",
+    "verification_report.txt": "d20e2e24e20c344266891be303fdf3c992c19b5884fc8d6a0a1dc535c36dade7"
+  },
+  "preservation": {
+    "data_repository_modified_or_committed": false,
+    "diagnostic_outputs_directory": "E001-DIAGNOSTIC/",
+    "later_2025_2026_data_used": false,
+    "original_experiment_modified": false
+  },
+  "status": "complete"
+}

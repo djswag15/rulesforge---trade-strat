@@ -1,0 +1,6 @@
+# Labels whose stored history belongs to a DIFFERENT company that later reused
+# the ticker. compute_adjusted.py skips these; they are never published.
+# Found 2026-10-03: Tiingo v2 requests were date-bounded, so asking for "AGN"
+# up to 2015 returned today's owner of AGN (Actavis), cut off at 2015.
+# Evidence: daily returns 90-100% identical to the current owner, and/or price
+# levels inconsistent with the real company.

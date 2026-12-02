@@ -1,0 +1,17 @@
+{
+  "daily_date_horizon_rows": 36404,
+  "horizon_policy": "Forward horizon counts SPY market sessions; missing endpoint adjusted closes are excluded, never forward-filled.",
+  "horizons_sessions": [
+    1,
+    5,
+    10,
+    20,
+    60
+  ],
+  "point_in_time_signal": true,
+  "sector_or_regime_breakdown": "Unavailable; no verified PIT sector dataset or predeclared regime definition in pinned snapshot.",
+  "signal_formula": "score=0.6*z(P[t-21]/P[t-252]-1)+0.4*z(P[t-21]/P[t-126]-1)",
+  "signal_rows": 3639764,
+  "spy_aligned": true,
+  "universe": "membership_intervals [start,end), recycled labels removed, no-trade signal date excluded"
+}

@@ -1,0 +1,47 @@
+{
+  "base_run": {
+    "aligned_sessions": 7300,
+    "annualized_alpha_arithmetic": -0.03453360205747319,
+    "annualized_volatility": 0.24238937235580746,
+    "beta_vs_spy": 0.9584431801305965,
+    "cagr": 0.04592619231144934,
+    "calmar": 0.06439880919545125,
+    "end": "2024-12-31",
+    "excess_cagr_vs_spy": -0.05370265623278603,
+    "information_ratio_arithmetic": -0.2501272279508945,
+    "maximum_drawdown": -0.7131528188986032,
+    "method": "independently recomputed from exactly aligned daily NAV series; arithmetic alpha and information ratio conventions stated",
+    "sharpe": 0.30718279394362236,
+    "sortino": 0.4031977559688971,
+    "spy_annualized_volatility": 0.19289789858749515,
+    "spy_cagr": 0.09962884854423537,
+    "spy_maximum_drawdown": -0.5520142617088883,
+    "spy_sharpe": 0.5895200076813856,
+    "spy_sortino": 0.7575250627997963,
+    "start": "1996-01-02",
+    "total_return": 2.6767439580443186,
+    "tracking_error": 0.1569574266510193,
+    "win_rate_daily": 0.5371968762844225
+  },
+  "cost_sensitivity": {
+    "baseline_actual_slippage_bps": 5,
+    "missing_prices": "No fills are added for missing opens; only successfully logged BUY/SELL fills are cost-adjusted.",
+    "mode": "static incremental cash-cost overlay on existing executed fills; not a full resimulation",
+    "scenarios_bps": [
+      0,
+      2,
+      5,
+      10,
+      20,
+      40
+    ]
+  },
+  "method": "Independent metrics from original daily NAV and SPY, exact date alignment; no parameter or signal changes.",
+  "reported_trade_metrics_unverified": {
+    "reported_average_holding_days_unverified": 1418.590728543416,
+    "reported_median_holding_days_unverified": 298.0,
+    "reported_round_trip_profit_factor_unverified": 1.4476691760901785,
+    "reported_round_trip_win_rate_unverified": 0.6442003117301021,
+    "round_trip_statistics_reliability": "unverified; phase 4 found zero-target sell quantity inconsistencies and failed daily share-ledger NAV reconciliation"
+  }
+}

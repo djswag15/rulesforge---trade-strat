@@ -1,0 +1,18 @@
+# Data lives in GitHub Releases, not in git history
+data/raw/
+data/prices.parquet
+data/*.duckdb
+data/*.duckdb.wal
+raw.tar.zst
+__pycache__/
+.env
+data/universe/*.parquet
+data/*.parquet
+data/*.json
+data/*.txt
+data/*.csv
+kag/
+data/universe/*.csv
+# backtester
+data/panels/
+results/

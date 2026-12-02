@@ -1,0 +1,65 @@
+{
+  "cash_ledger_reconstruction": {
+    "first_mismatch_date": null,
+    "max_abs_discrepancy": 1.4233592082746327e-10,
+    "mismatched_days_gt_1_cent": 0
+  },
+  "corporate_actions": "Splits/dividends are reflected in the adjusted-price series. The only explicit terminal cash events are qbt DELIST rows and the three pinned exit-gap records.",
+  "days": 7300,
+  "dividend_accounting": "No separate dividend cash flow is recorded. Total-return effects are carried by adj_close marks; dividend cash must not be added again.",
+  "max_drawdown": {
+    "independent_value": -0.7131528188986032,
+    "trough_date": "2009-03-09 00:00:00"
+  },
+  "return_compounding": {
+    "compounded_daily_total_return": 2.676743958044318,
+    "difference": -4.440892098500626e-16,
+    "reported_nav_total_return": 2.6767439580443186
+  },
+  "rounded_snapshot_nav_residual": {
+    "is_independent": false,
+    "limitation": "Rounded weights are sourced from NAV itself; this is a consistency bound, not an independent NAV reconstruction.",
+    "max_abs_dollars": 174.05925888551064
+  },
+  "sell_quantity_audit": {
+    "fraction_error_over_1pct": 0.5608465608465608,
+    "fraction_error_over_5pct": 0.039172004084284784,
+    "max_abs_quantity_error_pct": 0.2110693663747355,
+    "median_abs_quantity_error_pct": 0.011519731624633232,
+    "p95_abs_quantity_error_pct": 0.045675130365987054,
+    "zero_target_sell_count": 10773
+  },
+  "share_inventory_nav_reconstruction": {
+    "first_mismatch_date": "1996-01-05 00:00:00",
+    "max_abs_discrepancy": 209066.5902929774,
+    "max_percentage_discrepancy": 5.57846444794828,
+    "mismatched_days_gt_1_cent": 7297,
+    "status": "FAIL: signed fill quantities do not reconstruct qbt's dropped position quantities"
+  },
+  "trade_ledger": {
+    "average_holding_days_reported": 1418.590728543416,
+    "explicit_commission": 0.0,
+    "fill_counts": {
+      "BUY": 40283,
+      "DELIST": 16,
+      "SELL": 39762
+    },
+    "fills": 80061,
+    "logged_notional": 22776280.0007399,
+    "median_holding_days_reported": 298.0,
+    "modeled_slippage": 11379.105323830336,
+    "open_position_unrealized_pnl": null,
+    "open_positions_at_end": 20,
+    "pnl_confidence": "Reported round-trip P&L is not independently validated; exact open-position cost basis and qbt sell share quantities are not available.",
+    "reported_average_loss": -15.7730359178769,
+    "reported_average_loss_return": -0.05718207959140001,
+    "reported_average_win": 12.61157283371384,
+    "reported_average_win_return": 0.12584410694797046,
+    "reported_closed_pnl": 99935.77651820538,
+    "reported_losing_trades": 14153,
+    "reported_profit_factor": 1.4476691760901785,
+    "reported_round_trips": 39778,
+    "reported_win_rate": 0.6442003117301021,
+    "reported_winning_trades": 25625
+  }
+}

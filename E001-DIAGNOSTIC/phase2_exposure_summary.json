@@ -1,0 +1,29 @@
+{
+  "annualized_turnover_252d": 39.72533854023733,
+  "average_annualized_21d_realized_volatility": 0.21181776669147367,
+  "average_cash_percentage": 0.16391714248308342,
+  "average_daily_turnover": 0.1576402323025291,
+  "average_gross_exposure": 0.8365738356164385,
+  "average_holdings": 16.728493150684933,
+  "average_net_exposure": 0.8365738356164385,
+  "days": 7300,
+  "days_with_incomplete_price_coverage": 0,
+  "exposure_policy": {
+    "nominal_max_position_weight": 0.05,
+    "position_cap_is_hard_or_target": "target only in the executed implementation; end-of-day weights can drift",
+    "target_long_exposure": 1.0
+  },
+  "exposure_precision": "Daily holdings strings contain weights rounded to four decimal places; exposure aggregates are approximate by that rounding precision.",
+  "maximum_gross_exposure": 1.0040000000000002,
+  "maximum_holdings": 20,
+  "maximum_incomplete_positions_in_a_day": 0,
+  "maximum_individual_position_weight": 0.059,
+  "percentage_days_any_exposure_violation": 57.64383561643835,
+  "percentage_days_gross_limit_violation": 13.808219178082194,
+  "percentage_days_position_limit_violation": 57.64383561643835,
+  "percentage_days_with_incomplete_price_coverage": 0.0,
+  "sector_concentration": null,
+  "sector_concentration_limitation": "No point-in-time sector classifications are present in the pinned release; sector concentration is not estimable from the released assets.",
+  "total_execution_cost": 11379.105323830336,
+  "trade_quantity_reconstruction": "Not used for exposure: qbt logs sell shares computed from close-marked notional divided by open fill price, then drops a position on zero target. The recorded sell quantity therefore does not reliably equal the removed holding quantity."
+}
